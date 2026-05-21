@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <title>Graduate Admission Prediction</title>
+
+    <link rel="stylesheet"
+    href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1>Graduate Admission Prediction</h1>
+
+        <form action="/predict" method="post">
+
+            <!-- GRE Score -->
+            <input
+                type="number"
+                name="gre"
+                placeholder="GRE Score"
+                min="260"
+                max="340"
+                required
+            >
+
+            <p class="info">
+                GRE = Graduate Record Examination (260 - 340)
+            </p>
+
+            <!-- TOEFL Score -->
+            <input
+                type="number"
+                name="toefl"
+                placeholder="TOEFL Score"
+                min="0"
+                max="120"
+                required
+            >
+
+            <p class="info">
+                TOEFL = Test of English as a Foreign Language (range 0 to 120 )
+            </p>
+
+            <!-- University Rating -->
+            <input
+                type="number"
+                step="0.1"
+                name="university_rating"
+                placeholder="University Rating"
+                min="1"
+                max="5"
+                required
+            >
+
+            <p class="info">
+                University Rating ranges from 1 to 5
+            </p>
+
+            <!-- SOP -->
+            <input
+                type="number"
+                step="0.1"
+                name="sop"
+                placeholder="SOP Strength"
+                min="1"
+                max="5"
+                required
+            >
+
+            <p class="info">
+                SOP = Statement of Purpose (range 1 to 5)
+            </p>
+
+            <!-- LOR -->
+            <input
+                type="number"
+                step="0.1"
+                name="lor"
+                placeholder="LOR Strength"
+                min="1"
+                max="5"
+                required
+            >
+
+            <p class="info">
+                LOR = Letter of Recommendation  (range 1 to 5)
+            </p>
+
+            <!-- CGPA -->
+            <input
+                type="number"
+                step="0.01"
+                name="cgpa"
+                placeholder="CGPA"
+                min="0"
+                max="10"
+                required
+            >
+
+            <p class="info">
+                CGPA ranges from 0 to 10
+            </p>
+
+            <!-- Research -->
+            <input
+                type="number"
+                name="research"
+                placeholder="Research"
+                min="0"
+                max="1"
+                required
+            >
+
+            <p class="info">
+                Research: 1 = Yes, 0 = No
+            </p>
+
+            <button type="submit">
+                Predict
+            </button>
+
+        </form>
+
+        <h2>
+            {{ prediction_text }}
+        </h2>
+
+    </div>
+
+</body>
+
+</html>
